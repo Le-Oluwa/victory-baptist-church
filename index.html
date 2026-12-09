@@ -1,256 +1,173 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Victory Baptist Church Ogbomoso, Overcomers Assembly. Partnering together with God to raise the redeemed, triumphant and purposeful people.">
-  <meta name="theme-color" content="#102d27">
-
+  <meta name="theme-color" content="#000000">
   <title>Victory Baptist Church Ogbomoso | Overcomers Assembly</title>
 
+  <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
-<header class="site-header" id="home">
+<header class="site-header">
   <div class="container nav-wrap">
-
-    <a class="brand" href="#home" aria-label="Victory Baptist Church home">
-      <img src="assets/logo.png" alt="Victory Baptist Church logo">
+    <a class="brand" href="#home" aria-label="Victory Baptist Church Ogbomoso, home">
+      <img src="assets/logo.png" alt="Victory Baptist Church Ogbomoso">
     </a>
 
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
-      ☰
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
     </button>
 
-    <nav class="nav" aria-label="Main navigation">
-      <a class="active" href="#home">Home</a>
-      <a href="#about">About Us</a>
+    <nav class="nav" id="main-nav" aria-label="Main navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
       <a href="#activities">Activities</a>
-      <a href="#pastor">Our Pastors</a>
-      <a href="#first-timers">First Visit</a>
+      <a href="#pastors">Pastors</a>
+      <a href="#first-visit">First visit</a>
       <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Plan your visit</a>
     </nav>
-
-    <div class="socials top-socials">
-      <a href="https://youtube.com/@victorybcogbomoso?si=QQWfpLT8w2Zp12wB" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
-      <a href="https://www.facebook.com/share/19BgZKagRV/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
-      <a href="https://www.instagram.com/victorybcogbomoso" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
-      <a href="https://www.tiktok.com/@victorybcogbomoso" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TT</a>
-    </div>
-
   </div>
 </header>
 
 <main>
 
-<!-- HERO SECTION -->
-<section class="hero">
-  <img class="hero-bg" src="assets/church.jpg" alt="Victory Baptist Church Ogbomoso">
+<!-- HERO -->
+<section class="hero" id="home">
+  <img class="hero-bg" src="assets/church.jpg" alt="">
+  <div class="hero-shade"></div>
 
-  <div class="hero-overlay"></div>
-
-  <div class="container hero-content">
-
-    <div class="hero-copy">
-      <p class="eyebrow light">WELCOME TO</p>
-
-      <h1>
-        Victory<br>
-        Baptist Church<br>
-        <span>Ogbomoso</span>
-      </h1>
-
-      <p class="overcomers">OVERCOMERS ASSEMBLY</p>
-
-      <p class="hero-text">
-        A Christ-centred Baptist congregation committed to worship,
-        discipleship, fellowship, evangelism and service.
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="#contact">Plan Your Visit</a>
-
-        <a class="btn btn-outline"
-           href="https://youtube.com/@victorybcogbomoso?si=QQWfpLT8w2Zp12wB"
-           target="_blank" rel="noopener noreferrer">
-          ▶ Watch on YouTube
-        </a>
-      </div>
+  <div class="container hero-inner">
+    <p class="hero-kicker">Overcomers Assembly</p>
+    <h1>Victory Baptist Church <span class="hero-city">Ogbomoso</span></h1>
+    <p class="hero-text">
+      A Christ-centred Baptist congregation committed to worship,
+      discipleship, fellowship, evangelism and service.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#contact">Plan your visit</a>
+      <a class="btn btn-ghost" href="https://youtube.com/@victorybcogbomoso?si=QQWfpLT8w2Zp12wB" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Watch on YouTube
+      </a>
     </div>
+  </div>
 
-    <div class="theme-card">
-      <div>
-        <small>OUR YEAR</small>
-        <strong>2026</strong>
-      </div>
-
-      <div class="theme-divider"></div>
-
-      <div>
-        <b>GREAT<br>ADVANCEMENT</b>
-        <small>EXODUS 14:15</small>
-      </div>
+  <div class="hero-times">
+    <div class="container times-row">
+      <div><b>Sunday worship</b><span>10:00 AM</span></div>
+      <div><b>Midweek service</b><span>Tuesday, 5:00 PM</span></div>
+      <div><b>Find us</b><span>Isale General, Ogbomoso</span></div>
     </div>
-
   </div>
 </section>
 
-<!-- FEATURE STRIP -->
-<section class="feature-strip">
-  <div class="container features">
-
+<!-- THEME OF THE YEAR -->
+<section class="theme" aria-labelledby="theme-title">
+  <div class="container theme-inner">
     <div>
-      <span>▣</span>
-      <b>Bible-Centred<br>Teaching</b>
+      <p class="theme-year">Our theme for 2026</p>
+      <h2 id="theme-title" class="theme-title">Great Advancement</h2>
     </div>
-
-    <div>
-      <span>♣</span>
-      <b>Loving<br>Community</b>
-    </div>
-
-    <div>
-      <span>♧</span>
-      <b>Passionate<br>Worship</b>
-    </div>
-
-    <div>
-      <span>♡</span>
-      <b>Purposeful<br>Service</b>
-    </div>
-
+    <blockquote class="theme-verse">
+      <p>“Speak unto the children of Israel, that they go forward.”</p>
+      <cite>Exodus 14:15 (KJV)</cite>
+    </blockquote>
   </div>
 </section>
 
-<!-- ABOUT AND HISTORY -->
+<!-- ABOUT -->
 <section class="section about" id="about">
   <div class="container">
+    <div class="about-top">
+      <div class="about-intro">
+        <h2 class="section-title">Our story</h2>
+        <p class="lead">
+          The vision for an English-speaking Baptist church around the
+          Oke-Ado/General Hospital area was birthed in the last quarter of 1990
+          by the Mission and Evangelism Committee of Araromi Baptist Church.
+          The goal was to meet the spiritual needs of the LAUTECH community and
+          non-Yoruba-speaking residents around Sabo and Oke-Ado.
+        </p>
 
-    <div class="section-heading">
-      <p class="eyebrow">ABOUT US</p>
-      <h2>Our <span>Story</span></h2>
+        <ul class="values">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>
+            Bible-centred teaching
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 19c0-3.3 2.7-6 6-6s6 2.7 6 6M10 19c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+            Loving community
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.5 3 2.5 3-1-3 0-6 0-8z"/></svg>
+            Passionate worship
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+            Purposeful service
+          </li>
+        </ul>
+      </div>
+
+      <figure class="motto">
+        <svg class="motto-cross" viewBox="0 0 40 60" aria-hidden="true"><path d="M16 0h8v16h16v8H24v36h-8V24H0v-8h16z"/></svg>
+        <blockquote>Partnering together with God to raise the redeemed, triumphant and purposeful people.</blockquote>
+        <figcaption>Our motto</figcaption>
+      </figure>
     </div>
 
-    <div class="history-content">
+    <h3 class="sub-title">Our journey through the years</h3>
 
-      <p class="history-intro">
-        The vision for an English-speaking Baptist Church around
-        the Oke-Ado/General Hospital area was birthed in the last
-        quarter of 1990 by the Mission and Evangelism Committee
-        of Araromi Baptist Church. The goal was to meet the
-        spiritual needs of the LAUTECH community and non-Yoruba
-        speaking residents around Sabo and Oke-Ado.
+    <ol class="timeline">
+      <li>
+        <span class="t-year">1990</span>
+        <div class="t-body">
+          <h4>The vision</h4>
+          <p>The Mission and Evangelism Committee of Araromi Baptist Church births the vision for an English-speaking Baptist church.</p>
+        </div>
+      </li>
+      <li>
+        <span class="t-year">1991</span>
+        <div class="t-body">
+          <h4>The church begins</h4>
+          <p><strong>March 9:</strong> First evangelistic outreach at the General Hospital area.</p>
+          <p><strong>April 14:</strong> Pastor Sam Onakonvwen and Pastor Solomon Mroreh, both seminary students, are accepted to pioneer the work.</p>
+          <p><strong>April 25–28:</strong> An open-air crusade ushers in the church.</p>
+          <p><strong>April 28:</strong> First Sunday service with 97 worshippers, on the theme <em>“I Will Build My Church.”</em></p>
+        </div>
+      </li>
+      <li>
+        <span class="t-year">1993</span>
+        <div class="t-body">
+          <h4>Pastoral leadership</h4>
+          <p><strong>June 6:</strong> Bro. S.O. Bankole is installed as Pastor-in-Charge.</p>
+        </div>
+      </li>
+      <li>
+        <span class="t-year">1994</span>
+        <div class="t-body">
+          <h4>A new site</h4>
+          <p>After a land dispute, the church acquires 1½ plots off Ilorin Road, behind RCCG, Isale-General, for ₦45,000.</p>
+          <p>Relocation is completed on July 9, and the first service on the new site holds on July 10.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="past-leaders">
+      <h3 class="sub-title">Our past leadership</h3>
+      <p>
+        The church has been served by several leaders, including Dr. and Mrs. E. A. Amao,
+        Rev. Dr. Lekan Fatiloro and Rev. J. A. Agboola. It was during Rev. Agboola’s tenure
+        that the foundation of the present building was laid.
       </p>
-
-      <h3>Our Journey Through the Years</h3>
-
-      <div class="history-timeline">
-
-        <article class="history-item">
-          <span class="history-year">1990</span>
-
-          <div>
-            <h4>The Vision</h4>
-
-            <p>
-              The vision for an English-speaking Baptist Church
-              was birthed in the last quarter of 1990 by the
-              Mission and Evangelism Committee of Araromi Baptist Church.
-            </p>
-          </div>
-        </article>
-
-        <article class="history-item">
-          <span class="history-year">1991</span>
-
-          <div>
-            <h4>The Beginning of the Church</h4>
-
-            <p>
-              <strong>March 9, 1991:</strong>
-              First evangelistic outreach at the General Hospital area.
-            </p>
-
-            <p>
-              <strong>April 14, 1991:</strong>
-              Pastor Sam Onakonvwen and Pastor Solomon Mroreh,
-              both seminary students, were accepted to pioneer the work.
-            </p>
-
-            <p>
-              <strong>April 25–28, 1991:</strong>
-              Open-air crusade that ushered in the church.
-            </p>
-
-            <p>
-              <strong>April 28, 1991:</strong>
-              First Sunday Service with 97 worshippers.
-              The theme was <em>"I Will Build My Church."</em>
-            </p>
-          </div>
-        </article>
-
-        <article class="history-item">
-          <span class="history-year">1993</span>
-
-          <div>
-            <h4>Pastoral Leadership</h4>
-
-            <p>
-              <strong>June 6, 1993:</strong>
-              Bro. S.O. Bankole was installed as Pastor-in-Charge.
-            </p>
-          </div>
-        </article>
-
-        <article class="history-item">
-          <span class="history-year">1994</span>
-
-          <div>
-            <h4>Relocation to a New Site</h4>
-
-            <p>
-              Due to a land dispute, the church acquired
-              1½ plots off Ilorin Road, behind RCCG,
-              Isale-General, for ₦45,000.
-            </p>
-
-            <p>
-              Relocation was completed on July 9, 1994.
-              The first service on the new site was held
-              on July 10, 1994.
-            </p>
-          </div>
-        </article>
-
-      </div>
-
-      <div class="leadership-history">
-        <h3>Our Past Leadership</h3>
-
-        <p>
-          The church has been served by several leaders,
-          including Dr. and Mrs. E. A. Amao, Rev. Dr. Lekan
-          Fatiloro and Rev. J. A. Agboola. It was during
-          Rev. Agboola's tenure that the foundation of
-          the present building was laid.
-        </p>
-      </div>
-
-      <div class="church-motto">
-        <p>
-          "Partnering together with God to raise the redeemed,
-          triumphant and purposeful people."
-        </p>
-      </div>
-
     </div>
   </div>
 </section>
@@ -258,234 +175,135 @@
 <!-- ACTIVITIES -->
 <section class="section activities" id="activities">
   <div class="container">
+    <h2 class="section-title light">Weekly activities</h2>
 
-    <div class="section-heading light-heading">
-      <p class="eyebrow light">CHURCH ACTIVITIES</p>
-      <h2>Our <span>Weekly Activities</span></h2>
-    </div>
-
-    <div class="schedule-grid">
-
-      <article class="schedule-card">
+    <div class="week">
+      <div class="day">
         <h3>Sunday</h3>
-        <p><strong>8:30 AM</strong> Workers’ Prayer Meeting</p>
-        <p><strong>10:00 AM</strong> Worship Service</p>
-        <p><strong>5:00 PM</strong> Discipleship</p>
-      </article>
-
-      <article class="schedule-card">
+        <ul>
+          <li><time>8:30 AM</time> Workers’ prayer meeting</li>
+          <li class="highlight"><time>10:00 AM</time> Worship service</li>
+          <li><time>5:00 PM</time> Discipleship</li>
+        </ul>
+      </div>
+      <div class="day">
         <h3>Tuesday</h3>
-        <p><strong>5:00 PM</strong> Midweek Service</p>
-      </article>
-
-      <article class="schedule-card">
+        <ul><li class="highlight"><time>5:00 PM</time> Midweek service</li></ul>
+      </div>
+      <div class="day">
         <h3>Thursday</h3>
-        <p><strong>5:00 PM</strong> Women’s Fellowship</p>
-        <p><strong>6:00 PM</strong> Choir Rehearsals</p>
-      </article>
-
-      <article class="schedule-card">
+        <ul>
+          <li><time>5:00 PM</time> Women’s fellowship</li>
+          <li><time>6:00 PM</time> Choir rehearsals</li>
+        </ul>
+      </div>
+      <div class="day">
         <h3>Friday</h3>
-        <p><strong>5:00 PM</strong> Sunday School</p>
-      </article>
-
-      <article class="schedule-card">
+        <ul><li><time>5:00 PM</time> Sunday school</li></ul>
+      </div>
+      <div class="day">
         <h3>Saturday</h3>
-        <p><strong>4:00 PM</strong> Neighbourhood Evangelism</p>
-        <p><strong>4:30 PM</strong> Sanctuary Keeper’s Meeting</p>
-        <p><strong>5:00 PM</strong> Choir Rehearsals</p>
-        <p><strong>5:00 PM</strong> Sunday School Prep. Class</p>
-      </article>
-
+        <ul>
+          <li><time>4:00 PM</time> Neighbourhood evangelism</li>
+          <li><time>4:30 PM</time> Sanctuary keepers’ meeting</li>
+          <li><time>5:00 PM</time> Choir rehearsals</li>
+          <li><time>5:00 PM</time> Sunday school preparation class</li>
+        </ul>
+      </div>
     </div>
 
-    <div class="monthly-heading">
-      <h2>Our <span>Monthly Programmes</span></h2>
+    <h2 class="section-title light monthly-title">Monthly programmes</h2>
+    <div class="monthly">
+      <div><h3>Men’s fellowship</h3><p>First Monday, 5:00 PM</p></div>
+      <div><h3>Prophecy at Dawn</h3><p>First Saturday, 6:30 AM</p></div>
+      <div><h3>Church council meeting</h3><p>Third Sunday</p></div>
+      <div><h3>Neighbourhood outreach</h3><p>5:30 PM</p></div>
     </div>
-
-    <div class="monthly-grid">
-
-      <article class="schedule-card">
-        <h3>Men’s Fellowship</h3>
-        <p>First Monday · <strong>5:00 PM</strong></p>
-      </article>
-
-      <article class="schedule-card">
-        <h3>Prophecy at Dawn</h3>
-        <p>First Saturday · <strong>6:30 AM</strong></p>
-      </article>
-
-      <article class="schedule-card">
-        <h3>Church Council Meeting</h3>
-        <p>Third Sunday</p>
-      </article>
-
-      <article class="schedule-card">
-        <h3>Neighbourhood Outreach</h3>
-        <p><strong>5:30 PM</strong></p>
-      </article>
-
-    </div>
-
   </div>
 </section>
 
-<!-- PASTORAL TEAM -->
-<section class="section pastor-team" id="pastor">
+<!-- PASTORS -->
+<section class="section pastors" id="pastors">
   <div class="container">
-
-    <div class="section-heading">
-      <p class="eyebrow">OUR LEADERSHIP</p>
-      <h2>Meet Our <span>Pastoral Team</span></h2>
-
-      <p class="team-intro">
-        Serving God and His people through spiritual leadership,
-        missions and worship.
-      </p>
-    </div>
+    <h2 class="section-title">Our pastoral team</h2>
+    <p class="section-lead">Serving God and His people through spiritual leadership, missions and worship.</p>
 
     <div class="pastor-grid">
-
-      <!-- PASTOR ONE -->
-      <article class="pastor-card">
-
-        <div class="pastor-image">
-          <img
-            src="assets/pastor-sogo.jpg"
-            alt="Rev. Sogo Adegoke, Acting Church Pastor"
-            loading="lazy"
-          >
+      <article class="pastor">
+        <div class="pastor-photo">
+          <span class="initials" aria-hidden="true">SA</span>
+          <img src="assets/pastor-sogo.jpg" alt="Rev. Sogo Adegoke" loading="lazy" onerror="this.remove()">
         </div>
-
-        <div class="pastor-details">
-          <p class="pastor-label">ACTING CHURCH PASTOR</p>
-          <h3>Rev. Sogo Adegoke</h3>
-          <p class="pastor-qualification">Ph.D.</p>
+        <div class="pastor-info">
+          <p class="role">Acting Church Pastor</p>
+          <h3>Rev. Sogo Adegoke, Ph.D.</h3>
         </div>
-
       </article>
 
-      <!-- PASTOR TWO -->
-      <article class="pastor-card">
-
-        <div class="pastor-image">
-          <img
-            src="assets/pastor-talla.jpg"
-            alt="Rev. Talla Addison, Missions Pastor"
-            loading="lazy"
-          >
+      <article class="pastor">
+        <div class="pastor-photo">
+          <span class="initials" aria-hidden="true">TA</span>
+          <img src="assets/pastor-talla.jpg" alt="Rev. Talla Addison" loading="lazy" onerror="this.remove()">
         </div>
-
-        <div class="pastor-details">
-          <p class="pastor-label">MISSIONS PASTOR</p>
-          <h3>Rev. Talla Addison</h3>
-          <p class="pastor-qualification">Ph.D.</p>
+        <div class="pastor-info">
+          <p class="role">Missions Pastor</p>
+          <h3>Rev. Talla Addison, Ph.D.</h3>
         </div>
-
       </article>
 
-      <!-- PASTOR THREE -->
-      <article class="pastor-card">
-
-        <div class="pastor-image pastor-placeholder">
-          <div class="placeholder-content">
-            <span>JD</span>
-            <p>PHOTO COMING SOON</p>
-          </div>
+      <article class="pastor">
+        <div class="pastor-photo">
+          <span class="initials" aria-hidden="true">JD</span>
+          <!-- When the photo is ready, upload it as assets/pastor-joel.jpg and remove these comment marks:
+          <img src="assets/pastor-joel.jpg" alt="Rev. Joel Dare" loading="lazy" onerror="this.remove()">
+          -->
         </div>
-
-        <div class="pastor-details">
-          <p class="pastor-label">WORSHIP PASTOR</p>
+        <div class="pastor-info">
+          <p class="role">Worship Pastor</p>
           <h3>Rev. Joel Dare</h3>
-          <p class="pastor-qualification">Worship Pastor</p>
         </div>
-
       </article>
-
     </div>
   </div>
 </section>
 
-<!-- FIRST TIME VISITOR FORM -->
-<section class="section first-timers" id="first-timers">
-  <div class="container visitor-layout">
-
-    <div class="visitor-copy">
-      <p class="eyebrow">YOU ARE WELCOME</p>
-
-      <h2>
-        Your First Visit?
-        <span>We’d Love to Know You.</span>
-      </h2>
-
+<!-- FIRST VISIT -->
+<section class="section first-visit" id="first-visit">
+  <div class="container visit-layout">
+    <div class="visit-copy">
+      <h2 class="section-title">First time with us? We’d love to know you.</h2>
       <p>
-        Thank you for worshipping with us. Please share a few
-        details so our church family can welcome you and,
-        if you wish, keep in touch.
+        Thank you for worshipping with us. Share a few details so our church family
+        can welcome you and, if you wish, keep in touch.
       </p>
-
-      <p class="visitor-note">
-        Sharing your details is voluntary. Please only include
-        information you are comfortable sharing.
+      <p class="note">
+        Sharing your details is voluntary. Only include what you are comfortable sharing.
       </p>
     </div>
 
-    <form class="visitor-form" id="visitor-form">
-
-      <div class="form-row">
-        <label for="visitor-name">Full name *</label>
-        <input
-          id="visitor-name"
-          name="name"
-          type="text"
-          autocomplete="name"
-          required
-        >
+    <form class="visit-form" id="visitor-form" novalidate>
+      <div class="field">
+        <label for="visitor-name">Full name <span aria-hidden="true">*</span></label>
+        <input id="visitor-name" name="name" type="text" autocomplete="name" required>
       </div>
-
-      <div class="form-row">
-        <label for="visitor-phone">Phone number *</label>
-        <input
-          id="visitor-phone"
-          name="phone"
-          type="tel"
-          autocomplete="tel"
-          required
-        >
+      <div class="field">
+        <label for="visitor-phone">Phone number <span aria-hidden="true">*</span></label>
+        <input id="visitor-phone" name="phone" type="tel" autocomplete="tel" required>
       </div>
-
-      <div class="form-row">
+      <div class="field">
         <label for="visitor-email">Email address</label>
-        <input
-          id="visitor-email"
-          name="email"
-          type="email"
-          autocomplete="email"
-        >
+        <input id="visitor-email" name="email" type="email" autocomplete="email">
       </div>
-
-      <div class="form-row">
+      <div class="field">
         <label for="visitor-area">Area of residence</label>
-        <input
-          id="visitor-area"
-          name="area"
-          type="text"
-          placeholder="e.g. Isale General"
-        >
+        <input id="visitor-area" name="area" type="text" placeholder="e.g. Isale General">
       </div>
-
-      <div class="form-row">
+      <div class="field">
         <label for="visitor-date">Date of visit</label>
-        <input
-          id="visitor-date"
-          name="visitDate"
-          type="date"
-        >
+        <input id="visitor-date" name="visitDate" type="date">
       </div>
-
-      <div class="form-row">
+      <div class="field">
         <label for="visitor-source">How did you hear about us?</label>
-
         <select id="visitor-source" name="source">
           <option value="">Please select</option>
           <option>Friend or family</option>
@@ -495,29 +313,14 @@
           <option>Other</option>
         </select>
       </div>
-
-      <div class="form-row full">
+      <div class="field full">
         <label for="visitor-prayer">Prayer request (optional)</label>
-
-        <textarea
-          id="visitor-prayer"
-          name="prayer"
-          rows="4"
-          placeholder="You may share a prayer request here"
-        ></textarea>
+        <textarea id="visitor-prayer" name="prayer" rows="4"></textarea>
       </div>
 
-      <button class="btn btn-gold form-submit" type="submit">
-        Submit Visitor Form
-      </button>
-
-      <p class="form-help">
-        Your email app will open with the details addressed to
-        the church. Review the message and press Send.
-      </p>
-
-      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-
+      <button class="btn btn-gold full" type="submit">Send visitor form</button>
+      <p class="form-help full">Your email app will open with your details addressed to the church. Check the message, then press Send.</p>
+      <p class="form-status full" id="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -525,116 +328,81 @@
 <!-- CONTACT -->
 <section class="section contact" id="contact">
   <div class="container contact-grid">
-
     <div>
-      <p class="eyebrow light">CONTACT US</p>
+      <h2 class="section-title light">Come worship with us</h2>
+      <p class="contact-lead">We would love to have you with us. Join our services and become part of our church family.</p>
 
-      <h2>Come <span>Worship With Us</span></h2>
+      <dl class="contact-list">
+        <div>
+          <dt>Address</dt>
+          <dd>Along Efumtade Oyegbami Street, Isale General Area,<br>P.O. Box 86, Ogbomoso, Oyo State.</dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd>
+            <a href="tel:+2348073101313">0807 310 1313</a><br>
+            <a href="tel:+2348146417123">0814 641 7123</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Church secretary</dt>
+          <dd><a href="tel:+2348066499871">0806 649 9871</a></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:victorybcogbomoso@gmail.com">victorybcogbomoso@gmail.com</a></dd>
+        </div>
+      </dl>
 
-      <p>
-        We would love to have you with us. Join our services
-        and become part of our church family.
-      </p>
-
-      <div class="contact-list">
-
-        <p>
-          📍 Along Efumtade Oyegbami Street,<br>
-          Isale General Area,<br>
-          P.O. Box 86, Ogbomoso, Oyo State.
-        </p>
-
-        <p>
-          ☎ <a href="tel:08073101313">08073101313</a><br>
-          ☎ <a href="tel:08146417123">08146417123</a><br>
-          Church Secretary:
-          <a href="tel:08066499871">08066499871</a>
-        </p>
-
-        <p>
-          ✉
-          <a href="mailto:victorybcogbomoso@gmail.com">
-            victorybcogbomoso@gmail.com
-          </a>
-        </p>
-
-      </div>
-
-      <a
-        class="btn btn-gold"
-        href="https://share.google/NZ0E9eYKLWZoVVPQS"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Get Directions →
-      </a>
-
+      <a class="btn btn-gold" href="https://share.google/NZ0E9eYKLWZoVVPQS" target="_blank" rel="noopener noreferrer">Get directions</a>
     </div>
 
-    <div class="map-card">
-      <div class="map-placeholder">
-        <div class="map-pin">📍</div>
-
-        <strong>Victory Baptist Church Ogbomoso</strong>
-
-        <span>Isale General Area, Ogbomoso</span>
-
-        <a
-          href="https://share.google/NZ0E9eYKLWZoVVPQS"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open Directions
-        </a>
-      </div>
+    <div class="map">
+      <iframe
+        title="Map showing Victory Baptist Church Ogbomoso"
+        src="https://maps.google.com/maps?q=Victory%20Baptist%20Church%2C%20Isale%20General%2C%20Ogbomoso&z=16&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
-
   </div>
 </section>
 
 </main>
 
-<!-- FOOTER -->
 <footer class="footer">
-
   <div class="container footer-top">
-
-    <img src="assets/logo.png" alt="Victory Baptist Church logo">
+    <img src="assets/logo.png" alt="Victory Baptist Church Ogbomoso" class="footer-logo">
 
     <nav aria-label="Footer navigation">
-      <a href="#home">Home</a>
-      <a href="#about">About Us</a>
+      <a href="#about">About</a>
       <a href="#activities">Activities</a>
-      <a href="#pastor">Our Pastors</a>
-      <a href="#first-timers">First Visit</a>
+      <a href="#pastors">Pastors</a>
+      <a href="#first-visit">First visit</a>
       <a href="#contact">Contact</a>
     </nav>
 
-    <div class="footer-social">
-      <b>Connect With Us</b>
-
-      <div class="socials">
-        <a href="https://youtube.com/@victorybcogbomoso?si=QQWfpLT8w2Zp12wB" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
-        <a href="https://www.facebook.com/share/19BgZKagRV/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
-        <a href="https://www.instagram.com/victorybcogbomoso" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
-        <a href="https://www.tiktok.com/@victorybcogbomoso" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TT</a>
-      </div>
+    <div class="socials">
+      <a href="https://youtube.com/@victorybcogbomoso?si=QQWfpLT8w2Zp12wB" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/share/19BgZKagRV/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.5 3.5 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/victorybcogbomoso" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.3 4.2 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.6 2.2 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-3.6-2.2-5.6-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@victorybcogbomoso" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2-2.8V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.8 7.8 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7z"/></svg>
+      </a>
     </div>
-
   </div>
 
   <div class="container footer-bottom">
-    <span>© 2026 Victory Baptist Church Ogbomoso. All rights reserved.</span>
-
-    <span>
-      Partnering together with God to raise the redeemed,
-      triumphant and purposeful people.
-    </span>
+    <span>© <span id="year">2026</span> Victory Baptist Church Ogbomoso. All rights reserved.</span>
+    <span>Partnering together with God to raise the redeemed, triumphant and purposeful people.</span>
   </div>
-
 </footer>
 
 <script src="script.js"></script>
-
 </body>
 </html>
