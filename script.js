@@ -34,47 +34,90 @@ if ('IntersectionObserver' in window) {
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-/* FIRST-TIME VISITOR FORM (opens the visitor's email app) */
+/* FIRST-TIME VISITOR FORM (sends details to the church email through Web3Forms) */
 const visitorForm = document.getElementById('visitor-form');
 const formStatus = document.getElementById('form-status');
+const submitBtn = document.getElementById('visitor-submit');
+const membershipGroup = document.getElementById('membership-group');
+
+function showStatus(type, message) {
+  formStatus.className = 'form-status full ' + type;
+  formStatus.textContent = message;
+}
 
 if (visitorForm) {
-  visitorForm.addEventListener('submit', event => {
+  visitorForm.addEventListener('submit', async event => {
     event.preventDefault();
 
-    const required = [...visitorForm.querySelectorAll('[required]')];
-    let firstEmpty = null;
-    required.forEach(input => {
+    // Check the required fields
+    let firstProblem = null;
+    visitorForm.querySelectorAll('input[required]:not([type="radio"])').forEach(input => {
       const empty = !input.value.trim();
       input.setAttribute('aria-invalid', String(empty));
-      if (empty && !firstEmpty) firstEmpty = input;
+      if (empty && !firstProblem) firstProblem = input;
     });
 
-    if (firstEmpty) {
-      formStatus.textContent = 'Please fill in your full name and phone number.';
-      firstEmpty.focus();
+    const membershipChosen = visitorForm.querySelector('input[name="membership"]:checked');
+    membershipGroup.classList.toggle('invalid', !membershipChosen);
+    if (!membershipChosen && !firstProblem) firstProblem = visitorForm.querySelector('input[name="membership"]');
+
+    if (firstProblem) {
+      showStatus('error', 'Please fill in your full name and phone number, and choose whether you would like to join the church.');
+      firstProblem.focus();
       return;
     }
 
     const data = new FormData(visitorForm);
-    const get = key => (data.get(key) || '').toString().trim();
+    const name = (data.get('name') || '').toString().trim();
+    const membership = data.get('membership');
 
-    const subject = encodeURIComponent('First-Time Visitor Form - ' + get('name'));
-    const body = encodeURIComponent(
-`FIRST-TIME VISITOR FORM
+    // What the church receives in the email
+    const payload = {
+      access_key: data.get('access_key'),
+      from_name: data.get('from_name'),
+      botcheck: data.get('botcheck') ? true : '',
+      subject: `New first-time visitor: ${name} (${membership})`,
+      'Full name': name,
+      'Phone number': data.get('phone'),
+      'Email address': data.get('email') || 'Not provided',
+      'Area of residence': data.get('area') || 'Not provided',
+      'Date of visit': data.get('visitDate') || 'Not provided',
+      'How they heard about us': data.get('source') || 'Not provided',
+      'Wants to join the church': membership,
+      'Prayer request': data.get('prayer') || 'None'
+    };
+    // Lets the church reply directly to the visitor from Gmail
+    if (data.get('email')) payload.replyto = data.get('email');
 
-Full name: ${get('name')}
-Phone number: ${get('phone')}
-Email address: ${get('email') || 'Not provided'}
-Area of residence: ${get('area') || 'Not provided'}
-Date of visit: ${get('visitDate') || 'Not provided'}
-How they heard about us: ${get('source') || 'Not provided'}
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    showStatus('pending', 'Sending your details…');
 
-Prayer request:
-${get('prayer') || 'None provided'}`
-    );
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
 
-    formStatus.textContent = 'Your email app should now open with your details. Check the message, then press Send.';
-    window.location.href = `mailto:victorybcogbomoso@gmail.com?subject=${subject}&body=${body}`;
+      if (result.success) {
+        const firstName = name.split(' ')[0];
+        const extra = membership.startsWith('Yes')
+          ? ' Our membership team will reach out to you about joining the church.'
+          : '';
+        showStatus('success', `Thank you, ${firstName}! Your details have been sent to the church.${extra} God bless you.`);
+        visitorForm.reset();
+        membershipGroup.classList.remove('invalid');
+      } else {
+        throw new Error(result.message || 'Submission failed');
+      }
+    } catch (error) {
+      console.error(error);
+      showStatus('error', 'Your details could not be sent. Check your internet connection and try again, or call the church on 0803 987 3793.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send visitor form';
+    }
   });
 }
