@@ -165,7 +165,7 @@
       <h3 class="sub-title">Our past leadership</h3>
       <p>
         The church has been served by several leaders, including Dr. and Mrs. E. A. Amao,
-        Rev. Dr. Lekan Fatiloro and Rev. J. A. Agboola. It was during Rev. Agboola’s tenure
+        Rev. Dr. Lekan Fatiloro, Rev. J. A. Agboola and Rev. Dr. Abraham Okunade. It was during Rev. Agboola’s tenure
         that the foundation of the present building was laid.
       </p>
     </div>
@@ -282,6 +282,12 @@
     </div>
 
     <form class="visit-form" id="visitor-form" novalidate>
+      <!-- Web3Forms settings: paste the access key from your email between the quotes -->
+      <input type="hidden" name="access_key" value="PASTE-YOUR-ACCESS-KEY-HERE">
+      <input type="hidden" name="from_name" value="VBC Website">
+      <!-- Spam trap: real visitors never see or tick this -->
+      <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
       <div class="field">
         <label for="visitor-name">Full name <span aria-hidden="true">*</span></label>
         <input id="visitor-name" name="name" type="text" autocomplete="name" required>
@@ -313,13 +319,30 @@
           <option>Other</option>
         </select>
       </div>
+      <fieldset class="field full choice-group" id="membership-group">
+        <legend>Would you like to become a member of Victory Baptist Church? <span aria-hidden="true">*</span></legend>
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="membership" value="Yes, I would like to join" required>
+            <span>Yes, I’d like to join</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="membership" value="Maybe, I would like to know more">
+            <span>Maybe, tell me more</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="membership" value="No, just visiting">
+            <span>No, just visiting</span>
+          </label>
+        </div>
+      </fieldset>
+
       <div class="field full">
         <label for="visitor-prayer">Prayer request (optional)</label>
         <textarea id="visitor-prayer" name="prayer" rows="4"></textarea>
       </div>
 
-      <button class="btn btn-gold full" type="submit">Send visitor form</button>
-      <p class="form-help full">Your email app will open with your details addressed to the church. Check the message, then press Send.</p>
+      <button class="btn btn-gold full" type="submit" id="visitor-submit">Send visitor form</button>
       <p class="form-status full" id="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -340,8 +363,7 @@
         <div>
           <dt>Phone</dt>
           <dd>
-            <a href="tel:+2348073101313">0807 310 1313</a><br>
-            <a href="tel:+2348146417123">0814 641 7123</a>
+            <a href="tel:+2348039873793">0803 987 3793</a>
           </dd>
         </div>
         <div>
