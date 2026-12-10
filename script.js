@@ -34,90 +34,194 @@ if ('IntersectionObserver' in window) {
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-/* FIRST-TIME VISITOR FORM (sends details to the church email through Web3Forms) */
-const visitorForm = document.getElementById('visitor-form');
-const formStatus = document.getElementById('form-status');
-const submitBtn = document.getElementById('visitor-submit');
-const membershipGroup = document.getElementById('membership-group');
+/* ==========================================================
+   FIRST-TIMER FORM
+   1. Checks the form
+   2. Turns the details into a "first-timer card" image (html2canvas)
+   3. Sends details + image to Google Apps Script, which saves them
+      in Google Sheets and emails the card to the church
+   ========================================================== */
 
-function showStatus(type, message) {
-  formStatus.className = 'form-status full ' + type;
-  formStatus.textContent = message;
-}
+// Paste your Apps Script web app URL between the quotes (it ends in /exec)
+const FIRST_TIMER_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwfBRcWKtJFRYrhSP3REpeVOltNpqDu_9J8LGW-wiUYMJqrvyv3nMpMPxDRagOCkfOP/exec';
+
+const visitorForm = document.getElementById('visitor-form');
 
 if (visitorForm) {
+  const formStatus = document.getElementById('form-status');
+  const submitBtn = document.getElementById('visitor-submit');
+  const submitLabel = submitBtn.querySelector('.submit-label');
+  const membershipGroup = document.getElementById('membership-group');
+  const doneBox = document.getElementById('visit-done');
+  const doneTitle = document.getElementById('done-title');
+  const doneText = document.getElementById('done-text');
+  const doneCard = document.getElementById('done-card');
+  const card = document.getElementById('ft-card');
+  const dateInput = document.getElementById('visitor-date');
+
+  // Fill today's date automatically
+  const todayISO = () => {
+    const d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  };
+  dateInput.value = todayISO();
+
+  const prettyDate = iso => {
+    const [y, m, d] = (iso || todayISO()).split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString('en-GB', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    });
+  };
+
+  const showStatus = (type, message) => {
+    formStatus.className = 'form-status full ' + type;
+    formStatus.textContent = message;
+  };
+
+  // Clear the red outline as soon as someone fixes a field
+  visitorForm.addEventListener('input', e => {
+    if (e.target.matches('[aria-invalid="true"]')) e.target.setAttribute('aria-invalid', 'false');
+    if (e.target.name === 'membership') membershipGroup.classList.remove('invalid');
+  });
+  visitorForm.addEventListener('change', e => {
+    if (e.target.matches('select[aria-invalid="true"]')) e.target.setAttribute('aria-invalid', 'false');
+  });
+
+  function validate() {
+    let firstProblem = null;
+    visitorForm.querySelectorAll('input[required]:not([type="radio"]), select[required]').forEach(el => {
+      const bad = !el.value.trim();
+      el.setAttribute('aria-invalid', String(bad));
+      if (bad && !firstProblem) firstProblem = el;
+    });
+
+    const phone = visitorForm.elements.phone;
+    if (phone.value.trim() && phone.value.replace(/\D/g, '').length < 10) {
+      phone.setAttribute('aria-invalid', 'true');
+      if (!firstProblem) firstProblem = phone;
+    }
+
+    const email = visitorForm.elements.email;
+    if (email.value.trim() && !email.checkValidity()) {
+      email.setAttribute('aria-invalid', 'true');
+      if (!firstProblem) firstProblem = email;
+    }
+
+    const chosen = visitorForm.querySelector('input[name="membership"]:checked');
+    membershipGroup.classList.toggle('invalid', !chosen);
+    if (!chosen && !firstProblem) firstProblem = visitorForm.querySelector('input[name="membership"]');
+
+    return firstProblem;
+  }
+
+  function fillCard(d) {
+    const set = (key, value) => {
+      const el = card.querySelector(`[data-card="${key}"]`);
+      if (el) el.textContent = value || '—';
+    };
+    set('date', prettyDate(d.visitDate));
+    set('name', d.name);
+    set('phone', d.phone);
+    set('email', d.email);
+    set('occupation', d.occupation);
+    set('area', d.area);
+    set('source', d.source);
+    set('membership', d.membership);
+    set('prayer', d.prayer || 'None');
+    card.querySelector('.ft-member').classList.toggle('is-yes', d.membership.startsWith('Yes'));
+  }
+
+  async function makeCardImage() {
+    if (typeof html2canvas !== 'function') return '';
+    try {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const canvas = await html2canvas(card, { scale: 1.5, backgroundColor: '#ffffff', useCORS: true, logging: false });
+      return canvas.toDataURL('image/jpeg', 0.9);
+    } catch (err) {
+      console.warn('Could not create the card image', err);
+      return '';
+    }
+  }
+
   visitorForm.addEventListener('submit', async event => {
     event.preventDefault();
 
-    // Check the required fields
-    let firstProblem = null;
-    visitorForm.querySelectorAll('input[required]:not([type="radio"])').forEach(input => {
-      const empty = !input.value.trim();
-      input.setAttribute('aria-invalid', String(empty));
-      if (empty && !firstProblem) firstProblem = input;
-    });
-
-    const membershipChosen = visitorForm.querySelector('input[name="membership"]:checked');
-    membershipGroup.classList.toggle('invalid', !membershipChosen);
-    if (!membershipChosen && !firstProblem) firstProblem = visitorForm.querySelector('input[name="membership"]');
-
-    if (firstProblem) {
-      showStatus('error', 'Please fill in your full name and phone number, and choose whether you would like to join the church.');
-      firstProblem.focus();
+    const problem = validate();
+    if (problem) {
+      showStatus('error', 'Please fill in the fields marked * and check your phone number.');
+      problem.focus();
       return;
     }
 
-    const data = new FormData(visitorForm);
-    const name = (data.get('name') || '').toString().trim();
-    const membership = data.get('membership');
+    // Spam trap
+    if (visitorForm.elements.botcheck.checked) return;
 
-    // What the church receives in the email
-    const payload = {
-      access_key: data.get('access_key'),
-      from_name: data.get('from_name'),
-      botcheck: data.get('botcheck') ? true : '',
-      subject: `New first-time visitor: ${name} (${membership})`,
-      'Full name': name,
-      'Phone number': data.get('phone'),
-      'Email address': data.get('email') || 'Not provided',
-      'Area of residence': data.get('area') || 'Not provided',
-      'Date of visit': data.get('visitDate') || 'Not provided',
-      'How they heard about us': data.get('source') || 'Not provided',
-      'Wants to join the church': membership,
-      'Prayer request': data.get('prayer') || 'None'
+    if (!FIRST_TIMER_SCRIPT_URL.startsWith('https://script.google.com/')) {
+      showStatus('error', 'This form is not connected yet. Please hand your details to an usher.');
+      return;
+    }
+
+    const f = visitorForm.elements;
+    const details = {
+      name: f.name.value.trim(),
+      phone: f.phone.value.trim(),
+      email: f.email.value.trim(),
+      occupation: f.occupation.value.trim(),
+      area: f.area.value.trim(),
+      source: f.source.value,
+      visitDate: f.visitDate.value || todayISO(),
+      membership: visitorForm.querySelector('input[name="membership"]:checked').value,
+      prayer: f.prayer.value.trim()
     };
-    // Lets the church reply directly to the visitor from Gmail
-    if (data.get('email')) payload.replyto = data.get('email');
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
-    showStatus('pending', 'Sending your details…');
+    submitLabel.textContent = 'Sending…';
+    showStatus('pending', 'Preparing your first-timer card…');
+
+    fillCard(details);
+    const image = await makeCardImage();
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
+      showStatus('pending', 'Sending your details to the church…');
+      // Sent as plain text so the browser does not block the request
+      const response = await fetch(FIRST_TIMER_SCRIPT_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ ...details, visitDatePretty: prettyDate(details.visitDate), image })
       });
       const result = await response.json();
+      if (!result.success) throw new Error(result.message || 'Submission failed');
 
-      if (result.success) {
-        const firstName = name.split(' ')[0];
-        const extra = membership.startsWith('Yes')
-          ? ' Our membership team will reach out to you about joining the church.'
-          : '';
-        showStatus('success', `Thank you, ${firstName}! Your details have been sent to the church.${extra} God bless you.`);
-        visitorForm.reset();
-        membershipGroup.classList.remove('invalid');
-      } else {
-        throw new Error(result.message || 'Submission failed');
-      }
+      // Success
+      const firstName = details.name.split(/\s+/)[0];
+      doneTitle.textContent = `Welcome to the family, ${firstName}!`;
+      doneText.textContent = details.membership.startsWith('Yes')
+        ? 'Your details have reached the church, and our membership team will contact you about joining. God bless you.'
+        : 'Your details have reached the church, and someone from our follow-up team will be in touch. God bless you.';
+      if (image) { doneCard.src = image; doneCard.hidden = false; } else { doneCard.hidden = true; }
+
+      visitorForm.hidden = true;
+      doneBox.hidden = false;
+      doneBox.focus();
+      doneBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (error) {
       console.error(error);
       showStatus('error', 'Your details could not be sent. Check your internet connection and try again, or call the church on 0803 987 3793.');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Send visitor form';
+      submitLabel.textContent = 'Submit my details';
     }
+  });
+
+  // "Fill another card" (useful for ushers with a phone or tablet at the door)
+  document.getElementById('visit-again').addEventListener('click', () => {
+    visitorForm.reset();
+    dateInput.value = todayISO();
+    formStatus.textContent = '';
+    formStatus.className = 'form-status full';
+    membershipGroup.classList.remove('invalid');
+    doneBox.hidden = true;
+    doneCard.hidden = true;
+    visitorForm.hidden = false;
+    visitorForm.elements.name.focus();
   });
 }
