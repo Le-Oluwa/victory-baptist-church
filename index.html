@@ -266,82 +266,147 @@
 
 <!-- FIRST VISIT -->
 <section class="section first-visit" id="first-visit">
-  <div class="container visit-layout">
-    <div class="visit-copy">
-      <h2 class="section-title">First time with us? We’d love to know you.</h2>
-      <p>
-        Thank you for worshipping with us. Share a few details so our church family
-        can welcome you and, if you wish, keep in touch.
-      </p>
-      <p class="note">
-        Sharing your details is voluntary. Only include what you are comfortable sharing.
-      </p>
-    </div>
+  <div class="container">
+    <div class="visit-shell">
 
-    <form class="visit-form" id="visitor-form" novalidate>
-      <!-- Web3Forms settings: paste the access key from your email between the quotes -->
-      <input type="hidden" name="access_key" value="PASTE-YOUR-ACCESS-KEY-HERE">
-      <input type="hidden" name="from_name" value="VBC Website">
-      <!-- Spam trap: real visitors never see or tick this -->
-      <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <!-- Left panel -->
+      <aside class="visit-aside">
+        <p class="visit-kicker">First time here?</p>
+        <h2 class="visit-heading">We’d love to know you.</h2>
+        <p class="visit-intro">Thank you for worshipping with us. Take a minute to fill this card so our church family can welcome you properly.</p>
 
-      <div class="field">
-        <label for="visitor-name">Full name <span aria-hidden="true">*</span></label>
-        <input id="visitor-name" name="name" type="text" autocomplete="name" required>
-      </div>
-      <div class="field">
-        <label for="visitor-phone">Phone number <span aria-hidden="true">*</span></label>
-        <input id="visitor-phone" name="phone" type="tel" autocomplete="tel" required>
-      </div>
-      <div class="field">
-        <label for="visitor-email">Email address</label>
-        <input id="visitor-email" name="email" type="email" autocomplete="email">
-      </div>
-      <div class="field">
-        <label for="visitor-area">Area of residence</label>
-        <input id="visitor-area" name="area" type="text" placeholder="e.g. Isale General">
-      </div>
-      <div class="field">
-        <label for="visitor-date">Date of visit</label>
-        <input id="visitor-date" name="visitDate" type="date">
-      </div>
-      <div class="field">
-        <label for="visitor-source">How did you hear about us?</label>
-        <select id="visitor-source" name="source">
-          <option value="">Please select</option>
-          <option>Friend or family</option>
-          <option>Church member</option>
-          <option>Social media</option>
-          <option>Passing by</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <fieldset class="field full choice-group" id="membership-group">
-        <legend>Would you like to become a member of Victory Baptist Church? <span aria-hidden="true">*</span></legend>
-        <div class="choices">
-          <label class="choice">
-            <input type="radio" name="membership" value="Yes, I would like to join" required>
-            <span>Yes, I’d like to join</span>
-          </label>
-          <label class="choice">
-            <input type="radio" name="membership" value="Maybe, I would like to know more">
-            <span>Maybe, tell me more</span>
-          </label>
-          <label class="choice">
-            <input type="radio" name="membership" value="No, just visiting">
-            <span>No, just visiting</span>
-          </label>
+        <ol class="visit-steps">
+          <li><span>1</span><div><b>Fill the card</b>Just your name and phone number are required.</div></li>
+          <li><span>2</span><div><b>We welcome you</b>Your card reaches the pastor in time to welcome you during service.</div></li>
+          <li><span>3</span><div><b>We keep in touch</b>Expect a short WhatsApp message or call from our follow-up team.</div></li>
+        </ol>
+
+        <p class="visit-privacy">Your details stay with the church and are only used to welcome you and keep in touch.</p>
+      </aside>
+
+      <!-- Form -->
+      <div class="visit-main">
+        <form class="visit-form" id="visitor-form" novalidate>
+          <!-- Spam trap: real visitors never see or tick this -->
+          <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <p class="group-title">About you</p>
+
+          <div class="field">
+            <label for="visitor-name">Full name <em>*</em></label>
+            <input id="visitor-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="visitor-phone">Phone number <small>(preferably WhatsApp)</small> <em>*</em></label>
+            <input id="visitor-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0801 234 5678" required>
+          </div>
+          <div class="field">
+            <label for="visitor-email">Email address</label>
+            <input id="visitor-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="visitor-occupation">Occupation or school</label>
+            <input id="visitor-occupation" name="occupation" type="text" placeholder="e.g. Teacher, LAUTECH student">
+          </div>
+          <div class="field full">
+            <label for="visitor-area">Area of residence</label>
+            <input id="visitor-area" name="area" type="text" placeholder="e.g. Isale General, Ogbomoso">
+          </div>
+
+          <p class="group-title">Your visit</p>
+
+          <div class="field">
+            <label for="visitor-source">How did you hear about us? <em>*</em></label>
+            <select id="visitor-source" name="source" required>
+              <option value="">Select an option</option>
+              <option>Friend or family</option>
+              <option>Church member</option>
+              <option>Social media</option>
+              <option>Passing by</option>
+              <option>Outreach or evangelism</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="visitor-date">Date of visit</label>
+            <input id="visitor-date" name="visitDate" type="date">
+          </div>
+
+          <fieldset class="field full choice-group" id="membership-group">
+            <legend>Would you like to become a member of the church? <em>*</em></legend>
+            <div class="choices">
+              <label class="choice">
+                <input type="radio" name="membership" value="Yes, I would like to join" required>
+                <span>Yes, I’d like to join</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="membership" value="Maybe, I would like to know more">
+                <span>Maybe, tell me more</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="membership" value="No, just visiting">
+                <span>No, just visiting</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field full">
+            <label for="visitor-prayer">Prayer request <small>(optional)</small></label>
+            <textarea id="visitor-prayer" name="prayer" rows="3" placeholder="Share a prayer request if you’d like us to pray with you"></textarea>
+          </div>
+
+          <p class="form-status full" id="form-status" role="status" aria-live="polite"></p>
+
+          <button class="btn btn-gold submit-btn full" type="submit" id="visitor-submit">
+            <span class="submit-label">Submit my details</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+
+        <!-- Shown after a successful submission -->
+        <div class="visit-done" id="visit-done" hidden tabindex="-1">
+          <div class="done-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 id="done-title">Welcome to the family!</h3>
+          <p id="done-text">Your details have reached the church. God bless you.</p>
+          <img id="done-card" class="done-card" alt="Your first-timer card" hidden>
+          <button class="btn btn-outline-dark" type="button" id="visit-again">Fill another card</button>
         </div>
-      </fieldset>
-
-      <div class="field full">
-        <label for="visitor-prayer">Prayer request (optional)</label>
-        <textarea id="visitor-prayer" name="prayer" rows="4"></textarea>
       </div>
+    </div>
+  </div>
 
-      <button class="btn btn-gold full" type="submit" id="visitor-submit">Send visitor form</button>
-      <p class="form-status full" id="form-status" role="status" aria-live="polite"></p>
-    </form>
+  <!-- The first-timer card that is turned into an image and sent to the church.
+       It sits off-screen; visitors never see this copy. -->
+  <div class="card-stage" aria-hidden="true">
+    <div class="ft-card" id="ft-card">
+      <div class="ft-head">
+        <img src="assets/logo.png" alt="">
+        <div>
+          <p class="ft-label">First-timer card</p>
+          <p class="ft-date" data-card="date"></p>
+        </div>
+      </div>
+      <div class="ft-body">
+        <p class="ft-welcome">Please welcome</p>
+        <p class="ft-name" data-card="name"></p>
+        <div class="ft-member" data-card-box="membership">
+          <span>Membership</span><b data-card="membership"></b>
+        </div>
+        <div class="ft-grid">
+          <div><span>Phone</span><b data-card="phone"></b></div>
+          <div><span>Email</span><b data-card="email"></b></div>
+          <div><span>Occupation / school</span><b data-card="occupation"></b></div>
+          <div><span>Area of residence</span><b data-card="area"></b></div>
+          <div class="ft-wide"><span>How they heard about us</span><b data-card="source"></b></div>
+        </div>
+        <div class="ft-prayer">
+          <span>Prayer request</span><p data-card="prayer"></p>
+        </div>
+      </div>
+      <div class="ft-foot">Victory Baptist Church Ogbomoso · Overcomers Assembly</div>
+    </div>
   </div>
 </section>
 
@@ -422,6 +487,7 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="script.js" defer></script>
 </body>
 </html>
